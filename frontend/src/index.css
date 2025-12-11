@@ -1,0 +1,154 @@
+/* /frontend/src/index.css (CÓDIGO FINAL ALINEADO AL LOGO CTTC/SENATI) */
+
+/* ==================================================== */
+/* --- 1. Importación de Fuentes (Profesionales) --- */
+/* ==================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap');
+
+/* ==================================================== */
+/* --- 2. Estilos Base y Altura --- */
+/* ==================================================== */
+html, body, #root {
+    height: 100%; 
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================================================== */
+/* 3. VARIABLES DE DISEÑO Y ANULACIÓN DE BOOTSTRAP */
+/* ==================================================== */
+:root {
+/* Paleta Estricta (BYN + Cian Eléctrico de Acento) */
+    --color-primary-accent: #0bf4c2; /* 🔵 CIAN ELÉCTRICO (CORREGIDO Y UNIFICADO) */
+    --color-dark: #090909; /* Negro Profundo (Fondo principal) */
+    --color-text: #FFFFFF; /* Blanco Puro para el texto principal */
+    --color-light-background: #F8F8F8; /* Gris muy claro/Blanco roto (Uso secundario) */
+
+    /* Configuraciones base */
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--color-text);
+    background-color: var(--color-dark);
+
+    /* 💥 INTEGRACIÓN CRÍTICA: ANULACIÓN DE BOOTSTRAP */
+    /*--bs-body-bg: var(--color-dark);
+    --bs-primary: var(--color-primary-accent);
+    --bs-primary-rgb: 0, 205, 255; /* CORREGIDO: Coincide con #00CDFF */
+    
+    /* El "secondary" de Bootstrap se usa para elementos con texto claro sobre fondo oscuro */
+    /*--bs-secondary: var(--color-text); 
+    
+    --bs-body-color: var(--color-text);
+    --bs-light: var(--color-light-background);
+    --bs-dark: var(--color-dark); */
+}
+
+/* ==================================================== */
+/* 4. ESTILOS GLOBALES Y TIPOGRAFÍA */
+/* ==================================================== */
+body {
+    background-color: var(--color-dark);
+    color: var(--color-text);
+}
+
+/* Títulos y texto "Slab" usan la fuente robusta y el acento cian */
+h1, h2, h3, h4, .slab-text {
+    font-family: 'Roboto Slab', serif !important;
+    color: var(--color-primary-accent) !important;
+}
+
+.accent-text {
+    color: var(--color-primary-accent) !important;
+}
+
+/* Ajuste de enlaces */
+a {
+    color: var(--color-primary-accent);
+    text-decoration: inherit;
+    transition: color 0.2s;
+}
+a:hover {
+    /* Un cian ligeramente diferente para el hover */
+    color: #4DD6FF; 
+}
+
+
+/* ==================================================== */
+/* 5. ESTILOS DE COMPONENTES ESPECÍFICOS */
+/* ==================================================== */
+
+/* Ajuste de Botones Primarios y Badges de Bootstrap (Texto oscuro en fondo cian) */
+/*.btn-primary, .badge.bg-primary {
+    color: var(--color-dark) !important; 
+}
+
+/* Clase para la imagen rectangular del Docente */
+.docente-img {
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 4px; 
+}
+
+/* Estilo de las Tarjetas Docente */
+.docente-card {
+    background-color: var(--color-dark) !important; 
+    /* Borde blanco para el contraste B&N */
+    border: 1px solid var(--color-text) !important; 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s;
+}
+
+.docente-card:hover {
+    transform: translateY(-4px); 
+    /* Sombra cian intensa al hacer hover */
+    box-shadow: 0 10px 30px rgba(0, 205, 255, 0.4); 
+    border-color: var(--color-primary-accent) !important;
+}
+
+/* Estilo para el Modal de Administración */
+.modal-dark .modal-content {
+    background-color: var(--color-dark) !important; 
+    color: var(--color-text) !important;
+    border: 1px solid var(--color-primary-accent) !important; 
+}
+.modal-dark .btn-close {
+    filter: invert(1); /* Asegura que el ícono 'x' se vea blanco */
+}
+
+/* Estilo para los Inputs y Botones del Dashboard */
+.form-control.bg-dark, .form-control:focus {
+    background-color: var(--color-dark) !important;
+    color: var(--color-text) !important;
+    /* Borde y sombra de enfoque Cian */
+    border-color: var(--color-primary-accent) !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 205, 255, 0.35) !important; 
+}
+
+/* Botón de Confianza/Acción Crítica */
+.btn-trust {
+    background-color: var(--color-primary-accent) !important; 
+    border-color: var(--color-primary-accent) !important;
+    color: var(--color-dark) !important; /* Texto oscuro en fondo Cian */
+    font-weight: 600;
+    border-radius: 10px; 
+    transition: background-color 0.25s, box-shadow 0.25s;
+}
+.btn-trust:hover {
+    /* Un cian ligeramente más oscuro al hacer hover (CORREGIDO) */
+    background-color: #00A3CC !important; 
+    border-color: #00A3CC !important;
+    /* Sombra de enfoque Cian intensa (CORREGIDO) */
+    box-shadow: 0 0 15px rgba(0, 205, 255, 0.7);
+}
+/* ==================================================== */
+/* 6. ANULACIÓN DE ESPECIFICIDAD PARA BG-DARK */
+/* ==================================================== */
+
+/* Forzamos que la clase de Bootstrap bg-dark use nuestra variable --color-dark (#0A0A0A) */
+.bg-dark {
+    /* Establece la opacidad al máximo (necesario en algunas versiones de Bootstrap) */
+    --bs-bg-opacity: 1; 
+    /* Usa nuestra variable de color oscuro con !important para anular cualquier residuo */
+    background-color: var(--color-dark) !important; 
+}

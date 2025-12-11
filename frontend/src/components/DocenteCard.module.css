@@ -1,0 +1,60 @@
+/* frontend/src/components/DocenteCard.module.css */
+
+/* --- Contenedor de la Tarjeta --- */
+.card-docente {
+    /* Clases de index.css: Fondo oscuro y borde blanco */
+    background-color: var(--color-dark);
+    /*border: 1px solid var(--color-text); */
+    height: 100%;
+    
+    /* Efecto Interactivo */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s;
+}
+
+.card-docente:hover {
+    transform: translateY(-5px); /* Desplazamiento sutil hacia arriba */
+    /* Resplandor Cian Eléctrico */
+    box-shadow: 0 10px 30px rgba(0, 205, 255, 0.4); 
+    border-color: var(--color-primary-accent) !important;
+}
+
+/* --- Imagen (Necesita estar en index.css o aquí, pero mejor aquí para la modularidad) --- */
+.docente-img-rect {
+    height: 340; 
+    object-fit: cover; 
+    /*border-radius: 0px; 
+    /* Borde Cian usando la variable global */
+    /*border: 3px solid var(--color-primary-accent);*/
+}
+
+/* --- Botón de Acción (Resaltado) --- */
+.action-button {
+    background-color: var(--color-primary-accent);
+    color: var(--color-dark); /* Texto oscuro en fondo Cian */
+    font-weight: 700;
+    border: none;
+    transition: background-color 0.25s, box-shadow 0.25s;
+}
+
+.action-button:hover {
+    background-color: #00A3CC; /* Cian ligeramente más oscuro al hover */
+    box-shadow: 0 0 10px rgba(0, 205, 255, 0.7);
+}
+
+/* --- Estilo de Especialidad/Badge --- */
+.specialty-badge {
+    /* CAMBIO CLAVE 1: Color de Letra */
+    color: var(--color-dark); /* Texto Negro Profundo (#1A1A1A) */
+    
+    /* CAMBIO CLAVE 2: Fondo Sólido */
+    /* Usamos el Blanco Puro para el fondo */
+  
+    
+    /* 2. Mantiene el borde de 1px con el color de acento Cian Eléctrico */
+    
+    padding: 6px 12px; 
+    font-size: 0.8em;
+    font-weight: 600; 
+    white-space: normal;
+    border-radius: 2px; /* Ligeramente redondeado para suavizar */
+}

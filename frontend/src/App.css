@@ -1,0 +1,55 @@
+/* /frontend/src/App.css (Estilos de Contenedor y Complementos) */
+
+/* ==================================================== */
+/* 1. LAYOUT Y CONTENEDOR PRINCIPAL */
+/* ==================================================== */
+
+/* Asegura que el contenedor principal de la App (que envuelve el Router) 
+   ocupe todo el espacio, heredando los estilos base de index.css */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================================================== */
+/* 2. CLASES DE UTILIDAD COMPLEMENTARIAS */
+/* ==================================================== */
+
+/* Estilo para un texto más sutil que el blanco principal */
+.text-muted-dark {
+    color: #AAAAAA; /* Gris claro */
+}
+
+/* Estilo para los títulos de sección dentro del Dashboard que deben 
+   mantenerse en color de texto principal (blanco) en lugar de cian */
+.heading-white {
+    color: var(--color-text) !important;
+}
+
+/* ==================================================== */
+/* 3. EFECTOS ESPECIALES (Cian) */
+/* ==================================================== */
+
+/* Define un resplandor sutil para elementos clave no cubiertos por :hover */
+.cian-glow-text {
+    text-shadow: 0 0 5px var(--color-primary-accent);
+}
+
+/* ==================================================== */
+/* 4. ANULACIÓN ESPECÍFICA DE REACT-BOOTSTRAP */
+/* ==================================================== */
+
+/* Ajuste del color de las Tabs (si usas <Tabs> en el Dashboard) */
+.nav-tabs .nav-link.active {
+    background-color: var(--color-dark) !important;
+    border-color: var(--color-primary-accent) !important;
+    color: var(--color-primary-accent) !important;
+}
+.nav-tabs .nav-link {
+    border: 1px solid transparent;
+    color: var(--color-text);
+}
+.nav-tabs .nav-link:hover {
+    border-color: #333333;
+}
